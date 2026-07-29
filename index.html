@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NeuroEphys AI Documentation</title>
+    <link rel="stylesheet" href="styles.css?v=0.8.0">
+  </head>
+  <body class="language-gateway">
+    <main class="gateway-panel">
+      <p class="eyebrow">NeuroEphys AI Documentation</p>
+      <h1>选择操作手册语言</h1>
+      <p class="lead">每套手册只显示一种语言；专有软件名和参数名保持原名。</p>
+      <div class="gateway-actions">
+        <a class="gateway-button primary" data-language-link="zh" href="zh/index.html">中文</a>
+        <a class="gateway-button" data-language-link="en" href="en/index.html">English</a>
+      </div>
+    </main>
+    <script>
+      const preferred = localStorage.getItem("neuroflow-docs-language");
+      if (preferred === "zh" || preferred === "en") {
+        location.replace(`${preferred}/index.html`);
+      }
+      document.querySelectorAll("[data-language-link]").forEach((link) => {
+        link.addEventListener("click", () => localStorage.setItem("neuroflow-docs-language", link.dataset.languageLink));
+      });
+    </script>
+  </body>
+</html>
